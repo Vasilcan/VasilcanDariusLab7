@@ -1,0 +1,21 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:VasilcanDariusLab7"
+       xmlns:models="clr-namespace:VasilcanDariusLab7.Models"
+       x:Class="VasilcanDariusLab7.ListPage" x:DataType="models:ShopList" Title="Shopping List">
+    <ScrollView>
+        <VerticalStackLayout Margin="20" Spacing="10" MaximumWidthRequest="680">
+            <Label Text="Description" FontAttributes="Bold"/>
+            <Editor Placeholder="Enter the description of the shopping list"
+                    Text="{Binding Description}" MaxLength="250" HeightRequest="100"/>
+            <Label Text="Budget (lei)" FontAttributes="Bold"/>
+            <Entry x:Name="budgetEntry" Keyboard="Numeric" Placeholder="0,00"
+                   Text="{Binding Budget, Mode=OneWay}"/>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Save" Clicked="OnSaveButtonClicked"/>
+                <Button Grid.Column="1" Text="Delete" BackgroundColor="#B42336"
+                        TextColor="White" Clicked="OnDeleteButtonClicked"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

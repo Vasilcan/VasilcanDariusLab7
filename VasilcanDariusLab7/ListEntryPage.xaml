@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:VasilcanDariusLab7"
+       xmlns:models="clr-namespace:VasilcanDariusLab7.Models"
+       x:Class="VasilcanDariusLab7.ListEntryPage" Title="My Shopping Lists">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add Shopping List" Clicked="OnShopListAddedClicked"/>
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="Auto,*" Margin="20" RowSpacing="12">
+        <SearchBar x:Name="searchBar" Placeholder="Search by description" TextChanged="OnSearchTextChanged"/>
+        <CollectionView Grid.Row="1" x:Name="collectionView" SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.EmptyView>
+                <Label x:Name="emptyLabel" Text="No shopping lists yet." HorizontalOptions="Center"/>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ShopList">
+                    <VerticalStackLayout Padding="8,10" Spacing="3">
+                        <Label Text="{Binding Description}" FontSize="18"/>
+                        <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="13" TextColor="Gray"/>
+                        <Label Text="{Binding Budget, StringFormat='{0:N2} lei'}" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,13 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:VasilcanDariusLab7"
+       x:Class="VasilcanDariusLab7.AboutPage" Title="About">
+    <VerticalStackLayout Margin="10" Spacing="10">
+        <Grid ColumnDefinitions="64,Auto,Auto" ColumnSpacing="10">
+            <Image Source="shop_list.png" HeightRequest="64" SemanticProperties.Description="My Shopping Lists"/>
+            <Label Grid.Column="1" FontSize="22" FontAttributes="Bold" Text="My Shopping Lists" VerticalOptions="End"/>
+            <Label Grid.Column="2" FontSize="22" Text="v1.0" VerticalOptions="End"/>
+        </Grid>
+        <Label Text="This app will help you to manage your shopping lists."/>
+    </VerticalStackLayout>
+</ContentPage>

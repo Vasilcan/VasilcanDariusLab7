@@ -1,0 +1,10 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.zip
+*.db3*
+*.keystore
+*.pfx
+.env
